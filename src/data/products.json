@@ -59,6 +59,7 @@
     {
       "id": "tasar-01",
       "slug": "rajshahi-tasar-saree-terracotta",
+      "image": "tasar-01.jpg",
       "name": "Rajshahi Tasar Saree — Terracotta Bloom",
       "nameBn": "রাজশাহী টসর শাড়ি — পোড়ামাটির ফুল",
       "category": "tasar",
@@ -91,6 +92,7 @@
     {
       "id": "tasar-02",
       "slug": "tasar-silk-dupatta-indigo",
+      "image": "tasar-02.jpg",
       "name": "Tasar Silk Dupatta — Midnight Indigo",
       "nameBn": "টসর সিল্ক ওড়না — গভীর নীল",
       "category": "tasar",
@@ -122,6 +124,7 @@
     {
       "id": "tasar-03",
       "slug": "tasar-blend-shawl-olive",
+      "image": "tasar-03.jpg",
       "name": "Tasar Blend Shawl — Olive Dusk",
       "nameBn": "টসর শাল — জলপাই রঙ",
       "category": "tasar",
@@ -150,6 +153,7 @@
     {
       "id": "tasar-04",
       "slug": "tasar-stole-maroon-heritage",
+      "image": "tasar-04.jpg",
       "name": "Tasar Stole — Maroon Heritage",
       "nameBn": "টসর স্টোল — মেরুন",
       "category": "tasar",
@@ -181,6 +185,7 @@
     {
       "id": "tasar-05",
       "slug": "tasar-silk-3piece-mustard",
+      "image": "tasar-05.jpg",
       "name": "Tasar Silk 3-Piece — Mustard Field",
       "nameBn": "টসর সিল্ক থ্রি-পিস — সরিষা রঙ",
       "category": "tasar",
@@ -209,6 +214,7 @@
     {
       "id": "tangail-01",
       "slug": "tangail-cotton-saree-maroon-temple",
+      "image": "tangail-01.jpg",
       "name": "Tangail Cotton Saree — Maroon Temple",
       "nameBn": "টাঙ্গাইল সুতি শাড়ি — মেরুন মন্দির পাড়",
       "category": "tangail",
@@ -241,6 +247,7 @@
     {
       "id": "tangail-02",
       "slug": "tangail-half-silk-peacock",
+      "image": "tangail-02.jpg",
       "name": "Tangail Half-Silk Saree — Peacock Blue",
       "nameBn": "টাঙ্গাইল হাফ-সিল্ক শাড়ি — ময়ূর নীল",
       "category": "tangail",
@@ -269,6 +276,7 @@
     {
       "id": "tangail-03",
       "slug": "tangail-cotton-saree-ink-blue",
+      "image": "tangail-03.jpg",
       "name": "Tangail Cotton Saree — Ink Blue Stripe",
       "nameBn": "টাঙ্গাইল সুতি শাড়ি — নীল ডোরা",
       "category": "tangail",
@@ -297,6 +305,7 @@
     {
       "id": "tangail-04",
       "slug": "tangail-cotton-dupatta-ochre",
+      "image": "tangail-04.jpg",
       "name": "Tangail Cotton Dupatta — Ochre Weave",
       "nameBn": "টাঙ্গাইল সুতি ওড়না — গেরুয়া",
       "category": "tangail",
@@ -325,6 +334,7 @@
     {
       "id": "tangail-05",
       "slug": "tangail-cotton-saree-ivory-gold",
+      "image": "tangail-05.jpg",
       "name": "Tangail Cotton Saree — Ivory Gold Anchal",
       "nameBn": "টাঙ্গাইল সুতি শাড়ি — আইভরি-সোনালি আঁচল",
       "category": "tangail",
@@ -353,6 +363,7 @@
     {
       "id": "jamdani-01",
       "slug": "jamdani-muslin-saree-cloud-white",
+      "image": "jamdani-01.jpg",
       "name": "Jamdani Muslin Saree — Cloud White",
       "nameBn": "জামদানি মসলিন শাড়ি — সাদা মেঘ",
       "category": "jamdani",
@@ -381,6 +392,7 @@
     {
       "id": "jamdani-02",
       "slug": "jamdani-cotton-saree-teal-vine",
+      "image": "jamdani-02.jpg",
       "name": "Jamdani Cotton Saree — Teal Vine",
       "nameBn": "জামদানি সুতি শাড়ি — টিল লতা",
       "category": "jamdani",
@@ -409,6 +421,7 @@
     {
       "id": "jamdani-03",
       "slug": "jamdani-scarf-blush-rose",
+      "image": "jamdani-03.jpg",
       "name": "Jamdani Scarf — Blush Rose",
       "nameBn": "জামদানি স্কার্ফ — গোলাপি",
       "category": "jamdani",
@@ -437,6 +450,7 @@
     {
       "id": "jamdani-04",
       "slug": "jamdani-stole-emerald-grid",
+      "image": "jamdani-04.jpg",
       "name": "Jamdani Stole — Emerald Grid",
       "nameBn": "জামদানি স্টোল — সবুজ ঘর",
       "category": "jamdani",
@@ -465,6 +479,7 @@
     {
       "id": "jute-01",
       "slug": "jute-shopper-bag-natural",
+      "image": "jute-01.jpg",
       "name": "Jute Shopper Bag — Natural Weave",
       "nameBn": "পাটের শপিং ব্যাগ — প্রাকৃতিক",
       "category": "jute",
@@ -496,6 +511,7 @@
     {
       "id": "jute-02",
       "slug": "jute-floor-mat-herringbone",
+      "image": "jute-02.jpg",
       "name": "Jute Floor Mat — Herringbone",
       "nameBn": "পাটের ফ্লোর ম্যাট — হেরিংবোন",
       "category": "jute",
@@ -526,6 +542,7 @@
     {
       "id": "jute-03",
       "slug": "jute-storage-basket-set",
+      "image": "jute-03.jpg",
       "name": "Jute Storage Baskets — Set of 3",
       "nameBn": "পাটের স্টোরেজ বাস্কেট — ৩টির সেট",
       "category": "jute",
@@ -553,6 +570,7 @@
     {
       "id": "jute-04",
       "slug": "jute-table-runner-indigo-stripe",
+      "image": "jute-04.jpg",
       "name": "Jute Table Runner — Indigo Stripe",
       "nameBn": "পাটের টেবিল রানার — নীল ডোরা",
       "category": "jute",
@@ -581,6 +599,7 @@
     {
       "id": "jute-05",
       "slug": "jute-laptop-sleeve-olive",
+      "image": "jute-05.jpg",
       "name": "Jute Laptop Sleeve — Olive Padded",
       "nameBn": "পাটের ল্যাপটপ স্লিভ — জলপাই",
       "category": "jute",
@@ -608,6 +627,7 @@
     {
       "id": "tea-01",
       "slug": "sylhet-orthodox-black-tea-500g",
+      "image": "tea-01.jpg",
       "name": "Sylhet Orthodox Black Tea — 500g",
       "nameBn": "সিলেট অর্থোডক্স কালো চা — ৫০০ গ্রাম",
       "category": "tea",
@@ -636,6 +656,7 @@
     {
       "id": "tea-02",
       "slug": "masala-chai-blend-250g",
+      "image": "tea-02.jpg",
       "name": "Bazar Masala Chai Blend — 250g",
       "nameBn": "বাজারের মসলা চা — ২৫০ গ্রাম",
       "category": "tea",
@@ -663,6 +684,7 @@
     {
       "id": "tea-03",
       "slug": "green-tea-lemon-100g",
+      "image": "tea-03.jpg",
       "name": "Highland Green Tea — Lemon Grass 100g",
       "nameBn": "পাহাড়ি গ্রিন টি — লেমনগ্রাস ১০০ গ্রাম",
       "category": "tea",
@@ -690,6 +712,7 @@
     {
       "id": "tea-04",
       "slug": "turmeric-powder-200g",
+      "image": "tea-04.jpg",
       "name": "Sun-Dried Turmeric Powder — 200g",
       "nameBn": "রোদে শুকানো হলুদ গুঁড়া — ২০০ গ্রাম",
       "category": "tea",
@@ -717,6 +740,7 @@
     {
       "id": "tea-05",
       "slug": "dry-red-chilli-flakes-150g",
+      "image": "tea-05.jpg",
       "name": "Smoked Red Chilli Flakes — 150g",
       "nameBn": "ধোঁয়া-শুকানো মরিচের ফ্লেক্স — ১৫০ গ্রাম",
       "category": "tea",
@@ -744,6 +768,7 @@
     {
       "id": "home-01",
       "slug": "clay-cooking-pot-terracotta",
+      "image": "home-01.jpg",
       "name": "Clay Cooking Pot — Terracotta Handi",
       "nameBn": "মাটির রান্নার হাঁড়ি — টেরাকোটা",
       "category": "home",
@@ -771,6 +796,7 @@
     {
       "id": "home-02",
       "slug": "nakshi-kantha-cushion-cover",
+      "image": "home-02.jpg",
       "name": "Nakshi Kantha Cushion Cover — Pair",
       "nameBn": "নকশি কাঁথা কুশন কভার — জোড়া",
       "category": "home",
@@ -801,6 +827,7 @@
     {
       "id": "home-03",
       "slug": "bamboo-serving-tray",
+      "image": "home-03.jpg",
       "name": "Woven Bamboo Serving Tray",
       "nameBn": "বাঁশের সার্ভিং ট্রে",
       "category": "home",
@@ -828,6 +855,7 @@
     {
       "id": "home-04",
       "slug": "brass-water-glass-set",
+      "image": "home-04.jpg",
       "name": "Brass Water Glass Set — Set of 4",
       "nameBn": "পিতলের গ্লাস সেট — ৪টির সেট",
       "category": "home",
@@ -855,6 +883,7 @@
     {
       "id": "tangail-06",
       "slug": "tangail-cotton-saree-sage-check",
+      "image": "tangail-06.jpg",
       "name": "Tangail Cotton Saree — Sage Check",
       "nameBn": "টাঙ্গাইল সুতি শাড়ি — সবুজ চেক",
       "category": "tangail",
@@ -883,6 +912,7 @@
     {
       "id": "jute-06",
       "slug": "jute-wall-hanging-sunrise",
+      "image": "jute-06.jpg",
       "name": "Jute Wall Hanging — Sunrise Macrame",
       "nameBn": "পাটের ওয়াল হ্যাঙ্গিং — ম্যাক্রামে",
       "category": "jute",
@@ -910,6 +940,7 @@
     {
       "id": "tasar-06",
       "slug": "tasar-cotton-kurta-off-white",
+      "image": "tasar-06.jpg",
       "name": "Tasar Cotton Kurta — Off-White Panjabi",
       "nameBn": "টসর সুতি পাঞ্জাবি — অফ-হোয়াইট",
       "category": "tasar",
@@ -941,6 +972,7 @@
     {
       "id": "home-05",
       "slug": "clay-tea-cup-set-blue-glaze",
+      "image": "home-05.jpg",
       "name": "Clay Tea Cup Set — Blue Glaze",
       "nameBn": "মাটির চায়ের কাপ সেট — নীল গ্লেজ",
       "category": "home",
@@ -969,6 +1001,7 @@
     {
       "id": "jamdani-05",
       "slug": "jamdani-cotton-saree-mustard-bloom",
+      "image": "jamdani-05.jpg",
       "name": "Jamdani Cotton Saree — Mustard Bloom",
       "nameBn": "জামদানি সুতি শাড়ি — সরিষা ফুল",
       "category": "jamdani",
@@ -997,6 +1030,7 @@
     {
       "id": "tea-06",
       "slug": "black-tea-teabags-100ct",
+      "image": "tea-06.jpg",
       "name": "Everyday Black Tea Bags — 100 pcs",
       "nameBn": "প্রতিদিনের চা-ব্যাগ — ১০০ পিস",
       "category": "tea",

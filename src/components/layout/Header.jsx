@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Logo from '../ui/Logo'
@@ -26,13 +26,33 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [catOpen, setCatOpen] = useState(false)
+  const catRef = useRef(null)
   const location = useLocation()
 
   /* close panels on route change */
   useEffect(() => {
     setMenuOpen(false)
     setSearchOpen(false)
+    setCatOpen(false)
   }, [location.pathname, location.search])
+
+  /* close the categories dropdown on outside click or Escape */
+  useEffect(() => {
+    if (!catOpen) return undefined
+    const onDown = (e) => {
+      if (catRef.current && !catRef.current.contains(e.target)) setCatOpen(false)
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setCatOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [catOpen])
 
   /* shrink header + lock body when the mobile menu is open */
   useEffect(() => {
@@ -81,7 +101,7 @@ export default function Header() {
           scrolled ? 'shadow-soft' : '',
         )}
       >
-        <div className="container-x flex h-16 items-center gap-3">
+        <div className="container-x flex h-16 items-center gap-2 sm:gap-3">
           {/* mobile menu button */}
           <button
             type="button"
@@ -93,7 +113,7 @@ export default function Header() {
           </button>
 
           <Link to="/" aria-label={t('brand')} className="shrink-0">
-            <Logo size={38} />
+            <Logo size={34} compact />
           </Link>
 
           {/* desktop search */}
@@ -116,7 +136,7 @@ export default function Header() {
               type="button"
               onClick={toggleLang}
               aria-label="Switch language"
-              className={cn(iconBtn, 'font-semibold')}
+              className={cn(iconBtn, 'hidden font-semibold sm:grid')}
               title={lang === 'en' ? 'বাংলায় দেখুন' : 'View in English'}
             >
               <span className="text-sm">{lang === 'en' ? 'বাং' : 'EN'}</span>
@@ -136,7 +156,7 @@ export default function Header() {
               <Badge count={compare.length} tone="green" />
             </Link>
 
-            <Link to="/wishlist" aria-label={t('wishlist')} className={cn(iconBtn, 'relative')}>
+            <Link to="/wishlist" aria-label={t('wishlist')} className={cn(iconBtn, 'relative hidden sm:grid')}>
               <Icon name="heart" size={19} />
               <Badge count={wishlist.length} tone="orange" />
             </Link>
@@ -174,7 +194,7 @@ export default function Header() {
 
       {/* ------------------------------ desktop nav --------------------------- */}
       <nav className="hidden border-b border-cream-300/70 bg-cream-50/70 backdrop-blur dark:border-green-800 dark:bg-green-900/60 lg:block">
-        <div className="container-x flex h-11 items-center gap-1 text-sm">
+        <div className="container-x flex h-11 items-center gap-1 whitespace-nowrap text-sm">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
@@ -182,7 +202,7 @@ export default function Header() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'rounded-full px-3.5 py-1.5 font-medium transition',
+                  'whitespace-nowrap rounded-full px-3.5 py-1.5 font-medium transition',
                   isActive
                     ? 'bg-green-800 text-cream-50 dark:bg-green-400 dark:text-green-950'
                     : 'text-ink hover:bg-cream-200 dark:text-green-100 dark:hover:bg-green-800',
@@ -192,23 +212,65 @@ export default function Header() {
               {t(item.key)}
             </NavLink>
           ))}
-          <span className="mx-1 h-5 w-px bg-cream-300 dark:bg-green-700" />
-          {categories.map((c) => (
-            <Link
-              key={c.id}
-              to={`/shop?category=${c.id}`}
-              className="rounded-full px-3 py-1.5 text-ink-soft transition hover:bg-cream-200 hover:text-orange-600 dark:text-green-200 dark:hover:bg-green-800"
+
+          {/* categories live in a dropdown so the nav never wraps */}
+          <div className="relative" ref={catRef}>
+            <button
+              type="button"
+              onClick={() => setCatOpen((o) => !o)}
+              aria-expanded={catOpen}
+              aria-haspopup="true"
+              className={cn(
+                'flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 font-medium transition',
+                catOpen
+                  ? 'bg-green-800 text-cream-50 dark:bg-green-400 dark:text-green-950'
+                  : 'text-ink hover:bg-cream-200 dark:text-green-100 dark:hover:bg-green-800',
+              )}
             >
-              {lang === 'bn' ? c.nameBn : c.name}
-            </Link>
-          ))}
-          <Link
-            to="/admin"
-            className="ml-auto flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-orange-600 transition hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-green-800"
-          >
-            <Icon name="dashboard" size={14} />
-            {t('admin')}
-          </Link>
+              <Icon name="grid" size={15} />
+              {t('navCategories')}
+              <Icon
+                name="chevronDown"
+                size={14}
+                className={cn('transition-transform duration-200', catOpen && 'rotate-180')}
+              />
+            </button>
+
+            <AnimatePresence>
+              {catOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute left-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-cream-300 bg-cream-50 p-1.5 shadow-lift dark:border-green-700 dark:bg-green-900"
+                >
+                  {categories.map((c) => (
+                    <Link
+                      key={c.id}
+                      to={`/shop?category=${c.id}`}
+                      className="flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-ink transition hover:bg-cream-200 dark:text-green-100 dark:hover:bg-green-800"
+                    >
+                      <span
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-full"
+                        style={{ backgroundColor: `${c.accent}22`, color: c.accent }}
+                      >
+                        <Icon name="tag" size={14} />
+                      </span>
+                      <span className="font-medium">{lang === 'bn' ? c.nameBn : c.name}</span>
+                    </Link>
+                  ))}
+                  <Link
+                    to="/shop"
+                    className="mt-1 flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-orange-600 transition hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-green-800"
+                  >
+                    {t('viewAllProducts')}
+                    <Icon name="arrowRight" size={13} />
+                  </Link>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </nav>
 
@@ -247,6 +309,15 @@ export default function Header() {
                 <div className="mb-4">
                   <SearchBox onNavigate={() => setMenuOpen(false)} />
                 </div>
+
+                {/* language switch — lives in the drawer on the smallest screens */}
+                <button
+                  type="button"
+                  onClick={toggleLang}
+                  className="mb-4 flex w-full items-center justify-center gap-2 rounded-xl border border-cream-300 px-3.5 py-2.5 text-sm font-semibold text-ink transition hover:bg-cream-200 dark:border-green-800 dark:text-green-100 dark:hover:bg-green-800 sm:hidden"
+                >
+                  {lang === 'en' ? 'বাংলায় দেখুন' : 'View in English'}
+                </button>
 
                 <ul className="space-y-1">
                   {NAV.map((item, i) => (
@@ -298,12 +369,6 @@ export default function Header() {
                   <li>
                     <Link to="/privacy" className="block rounded-xl px-3.5 py-2.5 hover:bg-cream-200 dark:hover:bg-green-800">
                       {t('privacy')}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/admin" className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 font-semibold text-orange-600 dark:text-orange-400 hover:bg-cream-200 dark:hover:bg-green-800">
-                      <Icon name="dashboard" size={16} />
-                      {t('admin')}
                     </Link>
                   </li>
                 </ul>

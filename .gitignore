@@ -34,3 +34,6 @@ logs/
 # Cache
 .cache/
 .vite/
+
+# IDE share packages
+.trae-html-share-packages/

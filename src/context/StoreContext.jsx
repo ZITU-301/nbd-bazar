@@ -30,9 +30,15 @@ export function StoreProvider({ children }) {
   const { t, L } = useSettings()
 
   /* ------------------------------- catalogue ------------------------------- */
+  /* The catalogue is editable in the demo admin and persisted to localStorage.
+     A saved copy may predate newly added product fields (e.g. `image`), so we
+     merge it over the seed record-by-record: saved edits win, anything the
+     saved copy is missing falls back to the current seed. */
   const [catalog, setCatalog] = useState(() => {
     const saved = readStore('catalog', null)
-    return Array.isArray(saved) && saved.length ? saved : seedData.products
+    if (!Array.isArray(saved) || !saved.length) return seedData.products
+    const seedById = new Map(seedData.products.map((p) => [p.id, p]))
+    return saved.map((p) => (seedById.has(p.id) ? { ...seedById.get(p.id), ...p } : p))
   })
 
   const categories = seedData.categories

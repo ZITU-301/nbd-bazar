@@ -213,3 +213,89 @@ git push -u origin main
 5. Link hobe: `https://<apnar-username>.github.io/nbd-bazar/`
 
 > ⚠️ Kokhono token/password code e likhben na. Ei project e kono secret nei.
+
+---
+
+## 8. Notun round — client er 5 ta fix (1920/1366/768/375px test kora hoyeche)
+
+Client 5 ta problem dhorechilen. Shob gulo thik korlam, ar proti width e test korlam.
+
+### Fix 1 — Header menu dui line e bhag hocchilo
+- **Ki korlam:** Desktop menu te age prothom line e Home/Shop/… chilo ar second
+  line e category. Ekhon main menu te **shudhu 7 ta item** — Home, Shop, Track
+  Order, About, Contact, FAQ, ar **"Categories"** (dropdown). Menu ta ekta e line,
+  kono text **kokhono wrap korbe na** (`whitespace-nowrap`).
+- **Categories dropdown:** click korle 6 ta category + "View all products" dekhay.
+  Outside click ba Escape chap dile bondho hoy.
+- **File:** `layout/Header.jsx`.
+
+### Fix 2 — Icon placeholder er jaygay real photo
+- **Ki korlam:** 34 ta product + 3 ta hero slide — **shob miliye 37 ta real photo**
+  boshalam. Photo gulo **Wikimedia Commons** theke free-licence e nilam, `sharp`
+  diye optimize korlam (max edge 1000px, progressive JPEG, 17–202 kB).
+- **Kothay ache:** `public/images/products/` folder e. `products.json` er proti
+  product e `image` field add korlam (e.g. `"image": "tasar-01.jpg"`).
+- **Source + licence:** **README.md** e pura 37 row er table ache
+  (file, source, author, licence).
+- **Missing:** kono photo missing nei — **37 tar 37 tai pai**.
+- **Note:** product image khuje ber korte `Wikimedia Commons` API use korlam
+  (Openverse 429 dekhachchilo, Pexels search block korechilo).
+
+### Fix 3 — Hero slide er "From ৳" badge vul price dekhacchilo
+- **Ki korlam:** Badge er price ekhon **live catalogue** theke ana hoy — slide je
+  group er kotha bolche, sei group er **shobcheye kom price** dekhay. Tai copy,
+  photo ar price — tin tai mile jay.
+- **File:** `home/HeroSlider.jsx` (`match` predicate + `Math.min(...)`).
+- **Verified:** slide 1 = `From ৳260`, slide 2 = `From ৳2,750` (text e
+  "starting at ৳2,750"), slide 3 = `From ৳690`.
+
+### Fix 4 — Admin link main menu theke footer e
+- **Ki korlam:** Main menu (desktop) ar mobile drawer — dui jayga thekei `#/admin`
+  bad dilam. Footer er "quick links" e **"Demo Admin"** naam diye raklam.
+- **Translation key:** `demoAdmin` / `navCategories` add korlam
+  (`i18n/translations.js`).
+- **File:** `layout/Header.jsx`, `layout/Footer.jsx`.
+
+### Fix 5 — Hero ektu choto + contrast beshi
+- **Ki korlam:** Hero section er upore padding komalam (`pt-5 sm:pt-6`), height
+  komano, background e age theke beshi solid base (`bg-cream-50 dark:bg-green-900`)
+  + accent wash dilam, tai text porar moto clear ar **category grid age dekhay**.
+- **File:** `home/HeroSlider.jsx`.
+
+### Duita extra bug — test korte giye dhora porlo (thik korechi)
+
+**Bug A — 375px e puro page paashe sarano (horizontal overflow)**
+- **Ki hocchilo:** Phone width 375px e `scrollWidth 444` vs `clientWidth 375` —
+  mane page paashe soro sori, horizontal scroll chilo.
+- **Karon:** header er action group (logo+icons) ar fixed bottom nav.
+- **Thik korlam:** `Logo` e naya `compact` prop (choto screen e tagline hide),
+  header e `gap-2 sm:gap-3`, `Logo size={34}`, ar `sm` er niche lang toggle +
+  wishlist icon hide (lang toggle ta mobile drawer e niye gelam).
+- **Verified:** `scrollW 365 === vw 365`, `overflowX false`. Thik hoyeche.
+
+**Bug B — product card e real photo asi na, SVG placeholder dekhachchilo**
+- **Ki hocchilo:** `products.json` e `image` field thik e chilo, kintu card e
+  ageo SVG art dekhacchilo.
+- **Karon:** `localStorage` e **purono catalogue** save chilo (jeta `image` field
+  er age lekha). Purono copy te `image` na thakay card SVG e chole jacchilo.
+- **Thik korlam:** `StoreContext.jsx` e catalogue hydration theek korlam — saved
+  copy ke seed er upore record-by-record merge kori: **saved edit jeetbe, kintu
+  saved copy jeta missing (jemon `image`) seta seed theke asbe**.
+- **Verified:** home page e 22 ta product img real photo (`tasar-01.jpg` …).
+
+### Ei round e ki ki test korlam
+
+- **4 ta width:** 1920, 1366, 768, 375 — shob gulo te menu ek line
+  (`wraps: false`, `distinctRows: 1`), kono text wrap nei, page e horizontal
+  scroll nei.
+- **Category dropdown:** 6 ta category + "View all products" thik.
+- **Hero badge:** upore dekhun — price shob mile.
+- **Footer:** "Demo Admin" → `#/admin` kaj kore; main menu te admin nei.
+- **Real photo:** home grid + product detail — shob photo load hoy.
+- **Dark mode + Bangla:** dutai thik (nav Bangla te o ek line).
+- **Console:** kono error/warning nei. `npm run build` — **exit 0**.
+
+### Ei round e je jinis ta korte parlam na
+
+- **GitHub push** — apnar GitHub login lagbe, tai ami push korte parlam na.
+  Commit ami kore rakhi, push er steps upore (section 7) dewa ache.

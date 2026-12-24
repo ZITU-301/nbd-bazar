@@ -29,7 +29,7 @@ export default function Footer() {
     { to: '/wishlist', label: t('wishlist') },
     { to: '/compare', label: t('compare') },
     { to: '/track', label: t('track') },
-    { to: '/admin', label: t('admin') },
+    { to: '/admin', label: t('demoAdmin') },
   ]
 
   const help = [

@@ -1,11 +1,16 @@
 /**
- * Original SVG product artwork generator.
+ * Product imagery helpers.
  *
- * Every product image in NBD Bazar is drawn here as a small, hand-authored SVG
- * — no third-party photos, no external image service. The art is generated from
- * the product's `accent` colour + its category icon, so the catalogue stays
- * visually consistent and stays fast (a few hundred bytes each).
+ * Products carry a real, free-licence photo (`"image": "<id>.jpg"`, kept in
+ * `public/images/products/`). This module resolves those photos and also keeps
+ * the original generated-SVG artwork as a lightweight fallback for any product
+ * or category that has no photo of its own.
  */
+
+import catalog from '../data/products.json'
+
+/** Products that have a real photo, used to build same-category galleries. */
+const CATALOG = (catalog.products || []).filter((p) => p?.id && p?.image)
 
 /* ----------------------------- colour helpers ----------------------------- */
 
@@ -146,12 +151,35 @@ export function svgToDataUri(svg) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }
 
-/** Convenience: product art as a ready-to-use <img> src. */
+/**
+ * Resolve a file kept in `public/images/products/` to a URL.
+ * `import.meta.env.BASE_URL` keeps the path working under GitHub Pages
+ * (`/nbd-bazar/`) as well as on `npm run dev` (`/`).
+ */
+export function photoUrl(file) {
+  if (!file) return ''
+  return `${import.meta.env.BASE_URL}images/products/${file}`
+}
+
+/** Convenience: product art as a ready-to-use <img> src (photo, else SVG). */
 export function productImage(product, variant = 0) {
+  if (product?.image) return photoUrl(product.image)
   return svgToDataUri(productArtSvg(product, variant))
 }
 
-/** The four alternate shots used by the product detail gallery. */
+/**
+ * The four shots used by the product detail gallery.
+ * Products with a real photo get their own shot plus three more from the
+ * same category; everything else falls back to the generated SVG variants.
+ */
 export function productGallery(product) {
-  return [0, 1, 2, 3].map((v) => productImage(product, v))
+  if (!product?.image) return [0, 1, 2, 3].map((v) => productImage(product, v))
+
+  const siblings = CATALOG.filter(
+    (p) => p.id !== product.id && p.category === product.category && p.image,
+  )
+    .slice(0, 3)
+    .map((p) => p.image)
+
+  return [product.image, ...siblings].map(photoUrl)
 }

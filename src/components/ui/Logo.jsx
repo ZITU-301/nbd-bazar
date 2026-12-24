@@ -4,7 +4,7 @@ import { useSettings } from '../../context/SettingsContext'
  * Logo — original NBD Bazar mark: a bazar awning over a basket, in deep green
  * and warm orange. Pairs with the wordmark in both languages.
  */
-export default function Logo({ size = 40, withText = true, className = '' }) {
+export default function Logo({ size = 40, withText = true, compact = false, className = '' }) {
   const { lang } = useSettings()
 
   return (
@@ -39,7 +39,11 @@ export default function Logo({ size = 40, withText = true, className = '' }) {
           <span className="block font-display text-lg font-extrabold tracking-tight text-green-900 dark:text-green-50">
             {lang === 'bn' ? 'এনবিডি বাজার' : 'NBD Bazar'}
           </span>
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-orange-600 dark:text-orange-400">
+          <span
+            className={`block text-[10px] font-semibold uppercase tracking-[0.22em] text-orange-600 dark:text-orange-400 ${
+              compact ? 'hidden sm:block' : ''
+            }`}
+          >
             {lang === 'bn' ? 'কারুশিল্প ও নিত্যপ্রয়োজনীয়' : 'craft · everyday'}
           </span>
         </span>
