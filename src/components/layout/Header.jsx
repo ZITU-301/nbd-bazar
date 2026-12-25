@@ -78,16 +78,16 @@ export default function Header() {
       <div className="overflow-hidden bg-green-900 text-cream-50 dark:bg-green-950">
         <div className="container-x flex h-9 items-center justify-between gap-4 text-[11px] sm:text-xs">
           <div className="hidden items-center gap-2 sm:flex">
-            <Icon name="truck" size={14} className="text-orange-400" />
+            <Icon name="truck" size={14} className="text-yellow-400" />
             <span className="font-medium">{t('heroBadge')}</span>
           </div>
           <div className="flex flex-1 items-center gap-3 sm:flex-none">
             <span className="flex items-center gap-1.5">
-              <Icon name="tag" size={13} className="text-orange-400" />
+              <Icon name="tag" size={13} className="text-yellow-400" />
               <span className="opacity-80">{t('deliveryNote')}</span>
             </span>
             <span className="ml-auto hidden items-center gap-1.5 sm:flex">
-              <Icon name="phone" size={13} className="text-orange-400" />
+              <Icon name="phone" size={13} className="text-yellow-400" />
               {SITE.phoneDisplay}
             </span>
           </div>
@@ -158,7 +158,7 @@ export default function Header() {
 
             <Link to="/wishlist" aria-label={t('wishlist')} className={cn(iconBtn, 'relative hidden sm:grid')}>
               <Icon name="heart" size={19} />
-              <Badge count={wishlist.length} tone="orange" />
+              <Badge count={wishlist.length} tone="yellow" />
             </Link>
 
             <button
@@ -169,7 +169,7 @@ export default function Header() {
               className={cn(iconBtn, 'relative')}
             >
               <Icon name="cart" size={20} />
-              <Badge count={cartCount} tone="orange" />
+              <Badge count={cartCount} tone="yellow" />
             </button>
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function Header() {
 
       {/* ------------------------------ desktop nav --------------------------- */}
       <nav className="hidden border-b border-cream-300/70 bg-cream-50/70 backdrop-blur dark:border-green-800 dark:bg-green-900/60 lg:block">
-        <div className="container-x flex h-11 items-center gap-1 whitespace-nowrap text-sm">
+        <div className="container-x flex h-12 items-center gap-1 whitespace-nowrap text-base">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
@@ -202,9 +202,9 @@ export default function Header() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'whitespace-nowrap rounded-full px-3.5 py-1.5 font-medium transition',
+                  'whitespace-nowrap rounded-full px-4 py-1.5 font-semibold transition',
                   isActive
-                    ? 'bg-green-800 text-cream-50 dark:bg-green-400 dark:text-green-950'
+                    ? 'bg-green-700 text-cream-50 dark:bg-green-400 dark:text-green-950'
                     : 'text-ink hover:bg-cream-200 dark:text-green-100 dark:hover:bg-green-800',
                 )
               }
@@ -221,9 +221,9 @@ export default function Header() {
               aria-expanded={catOpen}
               aria-haspopup="true"
               className={cn(
-                'flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 font-medium transition',
+                'flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 font-semibold transition',
                 catOpen
-                  ? 'bg-green-800 text-cream-50 dark:bg-green-400 dark:text-green-950'
+                  ? 'bg-green-700 text-cream-50 dark:bg-green-400 dark:text-green-950'
                   : 'text-ink hover:bg-cream-200 dark:text-green-100 dark:hover:bg-green-800',
               )}
             >
@@ -262,7 +262,7 @@ export default function Header() {
                   ))}
                   <Link
                     to="/shop"
-                    className="mt-1 flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-orange-600 transition hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-green-800"
+                    className="mt-1 flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-green-700 transition hover:bg-yellow-50 dark:text-yellow-400 dark:hover:bg-green-800"
                   >
                     {t('viewAllProducts')}
                     <Icon name="arrowRight" size={13} />
@@ -332,9 +332,9 @@ export default function Header() {
                         end={item.end}
                         className={({ isActive }) =>
                           cn(
-                            'flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold transition',
+                            'flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition',
                             isActive
-                              ? 'bg-green-800 text-cream-50 dark:bg-green-400 dark:text-green-950'
+                              ? 'bg-green-700 text-cream-50 dark:bg-green-400 dark:text-green-950'
                               : 'hover:bg-cream-200 dark:hover:bg-green-800',
                           )
                         }
@@ -376,11 +376,11 @@ export default function Header() {
 
               <div className="border-t border-cream-300 p-4 text-xs text-ink-soft dark:border-green-800 dark:text-green-200">
                 <p className="flex items-center gap-2">
-                  <Icon name="phone" size={14} className="text-orange-500" />
+                  <Icon name="phone" size={14} className="text-green-800" />
                   {SITE.phoneDisplay}
                 </p>
                 <p className="mt-1.5 flex items-center gap-2">
-                  <Icon name="mail" size={14} className="text-orange-500" />
+                  <Icon name="mail" size={14} className="text-green-800" />
                   {SITE.email}
                 </p>
               </div>
@@ -393,11 +393,11 @@ export default function Header() {
 }
 
 /** Small numeric badge used on the header icons. */
-function Badge({ count, tone = 'orange' }) {
+function Badge({ count, tone = 'yellow' }) {
   if (!count) return null
   const tones = {
-    orange: 'bg-orange-500 text-white',
-    green: 'bg-green-600 text-white dark:bg-green-400 dark:text-green-950',
+    yellow: 'bg-yellow-400 text-ink',
+    green: 'bg-green-700 text-cream-50 dark:bg-green-400 dark:text-green-950',
   }
   return (
     <motion.span

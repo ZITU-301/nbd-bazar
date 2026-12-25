@@ -8,10 +8,10 @@ export default function WhyChooseUs() {
   const { t, lang } = useSettings()
 
   const items = [
-    { icon: 'truck', title: t('why1Title'), text: t('why1Text'), tone: 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300' },
-    { icon: 'refresh', title: t('why2Title'), text: t('why2Text'), tone: 'bg-green-100 text-green-700 dark:bg-green-800 dark:text-green-200' },
-    { icon: 'leaf', title: t('why3Title'), text: t('why3Text'), tone: 'bg-cream-200 text-green-800 dark:bg-green-700 dark:text-cream-50' },
-    { icon: 'clock', title: t('why4Title'), text: t('why4Text'), tone: 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300' },
+    { icon: 'truck', title: t('why1Title'), text: t('why1Text'), tone: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-400/15 dark:text-yellow-300' },
+    { icon: 'refresh', title: t('why2Title'), text: t('why2Text'), tone: 'bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100' },
+    { icon: 'leaf', title: t('why3Title'), text: t('why3Text'), tone: 'bg-coral-50 text-coral-600 dark:bg-coral-900/40 dark:text-coral-200' },
+    { icon: 'clock', title: t('why4Title'), text: t('why4Text'), tone: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-400/15 dark:text-yellow-300' },
   ]
 
   return (
@@ -25,15 +25,15 @@ export default function WhyChooseUs() {
           center
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.07}>
-              <div className="card group h-full p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <div className="card group h-full p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <span className={`grid h-12 w-12 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${item.tone}`}>
-                  <Icon name={item.icon} size={23} />
+                  <Icon name={item.icon} size={25} />
                 </span>
-                <h3 className="mt-4 text-base font-semibold">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft dark:text-green-200">{item.text}</p>
+                <h3 className="mt-4 text-lg font-bold">{item.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-ink-soft dark:text-green-200">{item.text}</p>
               </div>
             </Reveal>
           ))}

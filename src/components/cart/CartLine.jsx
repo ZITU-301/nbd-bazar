@@ -34,7 +34,7 @@ export default function CartLine({ line, onNavigate }) {
             <Link
               to={`/product/${p.slug}`}
               onClick={onNavigate}
-              className="line-clamp-2 text-sm font-semibold leading-snug transition hover:text-orange-600"
+              className="line-clamp-2 text-sm font-semibold leading-snug transition hover:text-green-700"
             >
               {L(p, 'name')}
             </Link>
@@ -46,7 +46,7 @@ export default function CartLine({ line, onNavigate }) {
             type="button"
             onClick={() => removeFromCart(line.lineId)}
             aria-label={t('remove')}
-            className="rounded-full p-1.5 text-ink-mute transition hover:bg-orange-50 hover:text-orange-600 dark:hover:bg-green-800"
+            className="rounded-full p-1.5 text-ink-mute transition hover:bg-yellow-50 hover:text-green-700 dark:hover:bg-green-800"
           >
             <Icon name="trash" size={15} />
           </button>

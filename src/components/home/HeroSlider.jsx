@@ -27,7 +27,7 @@ export default function HeroSlider() {
       text: t('hero1Text'),
       cta: t('shopNow'),
       to: '/shop',
-      accent: '#C1602C',
+      accent: '#0F5132',
       image: photoUrl('hero-craft.jpg'),
       alt: lang === 'bn' ? 'হাতে বোনা টসর সিল্ক শাড়ি' : 'Handwoven tasar silk sarees',
       /** whole catalogue — this slide introduces the store */
@@ -40,7 +40,7 @@ export default function HeroSlider() {
       text: t('hero2Text'),
       cta: t('shopNow'),
       to: '/shop?category=tangail',
-      accent: '#0E5238',
+      accent: '#0C4229',
       image: photoUrl('hero-tangail.jpg'),
       alt: lang === 'bn' ? 'টাঙ্গাইলের তাঁতে বুনন' : 'Weaving on a Tangail handloom',
       match: (p) => p.category === 'tangail' && /saree/i.test(p.name),
@@ -52,7 +52,7 @@ export default function HeroSlider() {
       text: t('hero3Text'),
       cta: t('exploreCategories'),
       to: '/shop?category=jute',
-      accent: '#B08927',
+      accent: '#96700A',
       image: photoUrl('hero-jute.jpg'),
       alt: lang === 'bn' ? 'প্রাকৃতিক পাটের শপার ব্যাগ' : 'Natural jute shopper bag',
       match: (p) => p.category === 'jute',
@@ -76,9 +76,9 @@ export default function HeroSlider() {
   const fromPrice = group.length ? Math.min(...group.map((p) => p.price)) : null
 
   return (
-    <section className="container-x pt-5 sm:pt-6" aria-roledescription="carousel" aria-label="Highlights">
+    <section className="relative w-full" aria-roledescription="carousel" aria-label="Highlights">
       <div
-        className="relative overflow-hidden rounded-4xl border border-cream-300 bg-cream-50 shadow-soft dark:border-green-800 dark:bg-green-900"
+        className="relative isolate overflow-hidden bg-green-950"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -89,102 +89,97 @@ export default function HeroSlider() {
           if (e.key === 'ArrowLeft') go(-1)
         }}
       >
-        {/* background wash */}
+        {/* full-bleed background photo */}
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={slide.key + '-bg'}
+            src={slide.image}
+            alt={slide.alt}
+            loading="eager"
+            initial={reduce ? false : { opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduce ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
+        {/* legibility wash + brand tint */}
         <div
-          className="absolute inset-0 transition-colors duration-700"
+          className="absolute inset-0"
           style={{
-            background: `linear-gradient(120deg, ${slide.accent}1f 0%, transparent 52%), radial-gradient(circle at 88% 18%, ${slide.accent}29, transparent 55%)`,
+            background: `linear-gradient(100deg, ${slide.accent}cc 0%, rgba(6,33,24,0.86) 42%, rgba(6,33,24,0.34) 100%)`,
           }}
         />
-        <div className="texture-dots absolute inset-0 opacity-35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-green-950/80 via-transparent to-green-950/25" />
+        <div className="texture-dots absolute inset-0 opacity-20" />
 
-        <div className="relative grid items-center gap-5 p-5 sm:p-6 lg:grid-cols-2 lg:gap-8 lg:p-8">
-          {/* copy */}
-          <div className="order-2 lg:order-1">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={slide.key}
-                initial={reduce ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="chip-accent mb-3">
-                  <Icon name="sparkles" size={13} />
-                  {slide.eyebrow}
-                </span>
-                <h1 className="text-balance font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink dark:text-cream-50 sm:text-4xl lg:text-[2.6rem]">
-                  {slide.title}
-                </h1>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink dark:text-green-100 sm:text-base">
-                  {slide.text}
-                </p>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link to={slide.to} className="btn-accent">
-                    {slide.cta}
-                    <Icon name="arrowRight" size={16} />
-                  </Link>
-                  <Link to="/shop" className="btn-ghost">
-                    {t('viewAllProducts')}
-                  </Link>
-                </div>
+        {/* copy */}
+        <div className="container-x relative flex min-h-[520px] flex-col justify-center py-12 sm:min-h-[580px] lg:min-h-[660px] lg:py-16 xl:min-h-[700px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={slide.key}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -14 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-2xl"
+            >
+              <span className="chip-accent mb-4">
+                <Icon name="sparkles" size={13} />
+                {slide.eyebrow}
+              </span>
+              <h1 className="text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-cream-50 sm:text-5xl lg:text-6xl xl:text-7xl">
+                {slide.title}
+              </h1>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">
+                {slide.text}
+              </p>
 
-                {/* trust row */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink dark:text-green-100">
-                  <span className="flex items-center gap-1.5">
-                    <Icon name="truck" size={14} className="text-orange-500" />
-                    {t('why1Title')}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Icon name="shield" size={14} className="text-orange-500" />
-                    {t('why2Title')}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Icon name="leaf" size={14} className="text-orange-500" />
-                    {lang === 'bn' ? 'হাতে বোনা' : 'Handmade'}
-                  </span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* product photo */}
-          <div className="order-1 lg:order-2">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={slide.key + '-art'}
-                initial={reduce ? false : { opacity: 0, scale: 0.94, rotate: -2 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="relative mx-auto max-w-[300px] sm:max-w-[340px]"
-              >
-                <div className="animate-floaty">
-                  <img
-                    src={slide.image}
-                    alt={slide.alt}
-                    className="aspect-[5/4] w-full rounded-3xl border border-cream-300 object-cover shadow-lift dark:border-green-700"
-                    loading="eager"
-                  />
-                </div>
-                {/* floating price chip — always matches the live catalogue */}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link to={slide.to} className="btn-accent">
+                  {slide.cta}
+                  <Icon name="arrowRight" size={16} />
+                </Link>
+                <Link
+                  to="/shop"
+                  className="btn border border-cream-50/40 text-cream-50 hover:bg-cream-50/15"
+                >
+                  {t('viewAllProducts')}
+                </Link>
+                {/* live "From ৳" price — always matches the catalogue */}
                 {fromPrice !== null && (
-                  <div className="absolute -bottom-3 left-2 rounded-2xl border border-cream-300 bg-cream-50/95 px-3.5 py-2 shadow-lift backdrop-blur dark:border-green-700 dark:bg-green-900/95">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-orange-600 dark:text-orange-400">
+                  <span className="inline-flex items-baseline gap-2 rounded-full border border-cream-50/25 bg-cream-50/10 px-4 py-2 backdrop-blur">
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-yellow-300">
                       {lang === 'bn' ? 'শুরু' : 'From'}
-                    </p>
-                    <p className="font-display text-lg font-bold text-ink dark:text-cream-50">
+                    </span>
+                    <span className="font-display text-lg font-bold text-cream-50">
                       {formatBDT(fromPrice, lang)}
-                    </p>
-                  </div>
+                    </span>
+                  </span>
                 )}
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              </div>
+
+              {/* trust row */}
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-cream-100">
+                <span className="flex items-center gap-1.5">
+                  <Icon name="truck" size={15} className="text-yellow-400" />
+                  {t('why1Title')}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Icon name="shield" size={15} className="text-yellow-400" />
+                  {t('why2Title')}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Icon name="leaf" size={15} className="text-yellow-400" />
+                  {lang === 'bn' ? 'হাতে বোনা' : 'Handmade'}
+                </span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* controls */}
-        <div className="relative flex items-center justify-between gap-3 px-5 pb-4 sm:px-6 lg:px-8">
+        <div className="container-x relative flex items-center justify-between gap-3 pb-5">
           <div className="flex items-center gap-2" role="tablist" aria-label="Slides">
             {slides.map((s, i) => (
               <button
@@ -194,8 +189,8 @@ export default function HeroSlider() {
                 aria-selected={i === index}
                 aria-label={`Slide ${i + 1}`}
                 onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === index ? 'w-7 bg-orange-500' : 'w-2 bg-ink-mute/40 hover:bg-ink-mute/70'
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  i === index ? 'w-8 bg-yellow-400' : 'w-2.5 bg-cream-50/45 hover:bg-cream-50/80'
                 }`}
               />
             ))}
@@ -205,17 +200,17 @@ export default function HeroSlider() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous slide"
-              className="grid h-8 w-8 place-items-center rounded-full border border-cream-300 bg-cream-50/80 transition hover:bg-cream-200 dark:border-green-700 dark:bg-green-900/80 dark:hover:bg-green-800"
+              className="grid h-10 w-10 place-items-center rounded-full border border-cream-50/35 bg-cream-50/10 text-cream-50 backdrop-blur transition hover:bg-cream-50/25"
             >
-              <Icon name="chevronLeft" size={16} />
+              <Icon name="chevronLeft" size={17} />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label="Next slide"
-              className="grid h-8 w-8 place-items-center rounded-full border border-cream-300 bg-cream-50/80 transition hover:bg-cream-200 dark:border-green-700 dark:bg-green-900/80 dark:hover:bg-green-800"
+              className="grid h-10 w-10 place-items-center rounded-full border border-cream-50/35 bg-cream-50/10 text-cream-50 backdrop-blur transition hover:bg-cream-50/25"
             >
-              <Icon name="chevronRight" size={16} />
+              <Icon name="chevronRight" size={17} />
             </button>
           </div>
         </div>

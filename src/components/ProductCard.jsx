@@ -10,11 +10,11 @@ import { productImage } from '../utils/productArt'
 import { staggerItem } from './ui/Reveal'
 
 const BADGE_STYLE = {
-  'Best Seller': 'bg-orange-500 text-white',
-  New: 'bg-green-600 text-white dark:bg-green-400 dark:text-green-950',
+  'Best Seller': 'bg-yellow-400 text-ink',
+  New: 'bg-green-700 text-cream-50 dark:bg-green-400 dark:text-green-950',
   Trending: 'bg-green-800 text-cream-50',
-  Premium: 'bg-green-950 text-orange-300',
-  Limited: 'bg-orange-700 text-white',
+  Premium: 'bg-green-950 text-yellow-300',
+  Limited: 'bg-coral-400 text-white',
 }
 
 /**
@@ -59,14 +59,14 @@ export default function ProductCard({ product, className = '', eager = false, sh
     <motion.article
       variants={reduce ? undefined : staggerItem}
       className={cn(
-        'card group relative flex flex-col overflow-hidden p-2.5 transition-shadow duration-300 hover:shadow-lift',
+        'card group relative flex flex-col overflow-hidden p-3 transition-shadow duration-300 hover:shadow-lift',
         className,
       )}
     >
       {/* ------------------------------- media ------------------------------- */}
       <Link
         to={`/product/${product.slug}`}
-        className="relative block overflow-hidden rounded-xl"
+        className="relative block overflow-hidden rounded-2xl"
         aria-label={L(product, 'name')}
       >
         <LazyImage
@@ -77,9 +77,9 @@ export default function ProductCard({ product, className = '', eager = false, sh
         />
 
         {/* badges */}
-        <div className="pointer-events-none absolute left-2 top-2 flex flex-col gap-1.5">
+        <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-1.5">
           {off > 0 && (
-            <span className="chip bg-orange-500 text-white shadow-soft">
+            <span className="chip bg-coral-400 text-white shadow-soft">
               -{off}%
             </span>
           )}
@@ -100,18 +100,18 @@ export default function ProductCard({ product, className = '', eager = false, sh
       </Link>
 
       {/* floating actions */}
-      <div className="absolute right-3 top-3 flex flex-col gap-1.5">
+      <div className="absolute right-4 top-4 flex flex-col gap-1.5">
         <button
           type="button"
           onClick={handleWish}
           aria-label={wished ? t('inWishlist') : t('addToWishlist')}
           aria-pressed={wished}
           className={cn(
-            'grid h-8 w-8 place-items-center rounded-full border border-cream-300/80 bg-cream-50/90 backdrop-blur transition dark:border-green-700 dark:bg-green-900/90',
-            wished ? 'text-orange-500' : 'text-ink-soft hover:text-orange-500',
+            'grid h-9 w-9 place-items-center rounded-full border border-cream-300/80 bg-cream-50/90 backdrop-blur transition dark:border-green-700 dark:bg-green-900/90',
+            wished ? 'text-coral-400' : 'text-ink-soft hover:text-coral-400',
           )}
         >
-          <Icon name="heart" size={16} style={wished ? { fill: 'currentColor' } : undefined} />
+          <Icon name="heart" size={17} style={wished ? { fill: 'currentColor' } : undefined} />
         </button>
         {showCompare && (
           <button
@@ -120,22 +120,22 @@ export default function ProductCard({ product, className = '', eager = false, sh
             aria-label={compared ? t('inCompare') : t('addToCompare')}
             aria-pressed={compared}
             className={cn(
-              'grid h-8 w-8 place-items-center rounded-full border border-cream-300/80 bg-cream-50/90 backdrop-blur transition dark:border-green-700 dark:bg-green-900/90',
-              compared ? 'text-green-600 dark:text-green-300' : 'text-ink-soft hover:text-green-600',
+              'grid h-9 w-9 place-items-center rounded-full border border-cream-300/80 bg-cream-50/90 backdrop-blur transition dark:border-green-700 dark:bg-green-900/90',
+              compared ? 'text-green-700 dark:text-green-300' : 'text-ink-soft hover:text-green-700',
             )}
           >
-            <Icon name="scale" size={16} />
+            <Icon name="scale" size={17} />
           </button>
         )}
       </div>
 
       {/* ------------------------------- body -------------------------------- */}
-      <div className="flex flex-1 flex-col px-1.5 pb-1 pt-3">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-orange-600 dark:text-orange-400">
+      <div className="flex flex-1 flex-col px-1 pb-1 pt-3.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-green-700 dark:text-yellow-400">
           {L(product, 'origin')}
         </p>
-        <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug">
-          <Link to={`/product/${product.slug}`} className="transition hover:text-orange-600">
+        <h3 className="mt-1 line-clamp-2 text-base font-semibold leading-snug text-ink dark:text-green-50">
+          <Link to={`/product/${product.slug}`} className="transition hover:text-green-700 dark:hover:text-yellow-300">
             {L(product, 'name')}
           </Link>
         </h3>
@@ -146,7 +146,7 @@ export default function ProductCard({ product, className = '', eager = false, sh
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div>
-            <div className="font-display text-base font-bold text-green-900 dark:text-green-50">
+            <div className="font-display text-lg font-bold text-green-700 dark:text-green-50">
               {formatBDT(product.price, lang)}
             </div>
             {product.oldPrice && (
@@ -162,13 +162,13 @@ export default function ProductCard({ product, className = '', eager = false, sh
             whileTap={{ scale: 0.92 }}
             aria-label={`${t('addToCart')} — ${L(product, 'name')}`}
             className={cn(
-              'grid h-9 w-9 shrink-0 place-items-center rounded-full transition',
+              'grid h-10 w-10 shrink-0 place-items-center rounded-full transition',
               soldOut
                 ? 'cursor-not-allowed bg-cream-200 text-ink-mute dark:bg-green-800'
-                : 'bg-green-800 text-cream-50 hover:bg-orange-500 hover:text-white dark:bg-green-400 dark:text-green-950 dark:hover:bg-orange-500 dark:hover:text-white',
+                : 'bg-green-700 text-cream-50 hover:bg-yellow-400 hover:text-ink dark:bg-green-400 dark:text-green-950 dark:hover:bg-yellow-400 dark:hover:text-ink',
             )}
           >
-            <Icon name={soldOut ? 'close' : 'cart'} size={17} />
+            <Icon name={soldOut ? 'close' : 'cart'} size={18} />
           </motion.button>
         </div>
       </div>

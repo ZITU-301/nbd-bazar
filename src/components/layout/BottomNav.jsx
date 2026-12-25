@@ -33,7 +33,7 @@ export default function BottomNav() {
               <span className="relative">
                 <Icon name={item.icon} size={21} />
                 {item.count > 0 && (
-                  <span className="absolute -right-2.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-orange-500 px-1 text-[9px] font-bold text-white">
+                  <span className="absolute -right-2.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-yellow-400 px-1 text-[9px] font-bold text-ink">
                     {item.count > 9 ? '9+' : item.count}
                   </span>
                 )}
@@ -65,7 +65,7 @@ export default function BottomNav() {
                   cn(
                     'flex flex-col items-center justify-center gap-0.5 py-2.5 transition active:scale-95',
                     isActive
-                      ? 'text-orange-600 dark:text-orange-400'
+                      ? 'font-semibold text-green-700 dark:text-yellow-400'
                       : 'text-ink-soft dark:text-green-200',
                   )
                 }

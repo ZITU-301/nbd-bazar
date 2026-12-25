@@ -29,7 +29,7 @@ export default function NotFound() {
         <span className="font-display text-[92px] font-extrabold leading-none text-green-900 sm:text-[130px] dark:text-green-50">
           4
         </span>
-        <span className="mx-1 inline-grid h-20 w-20 place-items-center rounded-3xl bg-orange-500 align-middle text-cream-50 shadow-lift sm:h-28 sm:w-28">
+        <span className="mx-1 inline-grid h-20 w-20 place-items-center rounded-3xl bg-yellow-500 align-middle text-cream-50 shadow-lift sm:h-28 sm:w-28">
           <Icon name="store" size={44} strokeWidth={1.6} />
         </span>
         <span className="font-display text-[92px] font-extrabold leading-none text-green-900 sm:text-[130px] dark:text-green-50">

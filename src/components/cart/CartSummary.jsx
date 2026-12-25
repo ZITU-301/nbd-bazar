@@ -80,7 +80,7 @@ export default function CartSummary({
               <button
                 type="button"
                 onClick={removeCoupon}
-                className="text-xs font-semibold text-orange-600 transition hover:underline dark:text-orange-400"
+                className="text-xs font-semibold text-green-700 transition hover:underline dark:text-yellow-400"
               >
                 {t('removeCoupon')}
               </button>
@@ -107,7 +107,7 @@ export default function CartSummary({
           )}
           {!coupon && (
             <p className="mt-2 flex items-center gap-1.5 text-[11px] text-ink-mute">
-              <Icon name="sparkles" size={12} className="text-orange-500" />
+              <Icon name="sparkles" size={12} className="text-green-800" />
               {lang === 'bn' ? 'ডেমো কুপন:' : 'Demo coupon:'} <b>{COMMERCE.couponCode}</b> — 10% off
             </p>
           )}

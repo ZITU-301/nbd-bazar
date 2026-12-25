@@ -46,7 +46,7 @@ export default function FlyToCartLayer() {
             key={f.id}
             src={f.image}
             alt=""
-            className="absolute h-14 w-14 rounded-full border-2 border-orange-400 object-cover shadow-lift"
+            className="absolute h-14 w-14 rounded-full border-2 border-yellow-400 object-cover shadow-lift"
             initial={{ left: f.from.x - 28, top: f.from.y - 28, opacity: 1, scale: 1 }}
             animate={{
               left: [f.from.x - 28, (f.from.x + f.to.x) / 2 - 28, f.to.x - 28],

@@ -18,7 +18,7 @@ export default function ProductGrid({ products = [], className = '', eagerCount 
       initial={reduce ? undefined : 'hidden'}
       whileInView={reduce ? undefined : 'show'}
       viewport={{ once: true, amount: 0.05 }}
-      className={cn('grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4', className)}
+      className={cn('grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4', className)}
     >
       {products.map((p, i) => (
         <ProductCard key={p.id} product={p} eager={i < eagerCount} />

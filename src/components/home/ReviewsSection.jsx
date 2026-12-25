@@ -6,7 +6,7 @@ import { useSettings } from '../../context/SettingsContext'
 import seedData from '../../data/products.json'
 
 const AVATAR_TONES = [
-  'bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-200',
+  'bg-yellow-100 text-green-800 dark:bg-yellow-900/50 dark:text-yellow-200',
   'bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100',
   'bg-cream-200 text-green-900 dark:bg-green-700 dark:text-cream-50',
 ]

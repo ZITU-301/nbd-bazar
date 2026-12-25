@@ -167,7 +167,7 @@ export default function SearchBox({ autoFocus = false, onNavigate, className = '
               <button
                 type="button"
                 onClick={() => go(`/shop?q=${encodeURIComponent(query.trim())}`)}
-                className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-orange-600 transition hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-green-800"
+                className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-green-700 transition hover:bg-yellow-50 dark:text-yellow-400 dark:hover:bg-green-800"
               >
                 {t('viewAll')}
                 <Icon name="arrowRight" size={15} />

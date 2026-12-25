@@ -18,20 +18,20 @@ export default function FlashSale() {
 
   return (
     <section className="container-x section">
-      <div className="overflow-hidden rounded-4xl border border-orange-200 bg-gradient-to-br from-orange-50 to-cream-50 shadow-soft dark:border-green-800 dark:from-green-900 dark:to-green-950">
+      <div className="overflow-hidden rounded-4xl border border-coral-100 bg-gradient-to-br from-coral-50 to-cream-50 shadow-soft dark:border-green-800 dark:from-green-900 dark:to-green-950">
         <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-orange-500 text-white shadow-lift">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-coral-400 text-white shadow-lift">
               <Icon name="sparkles" size={24} />
             </span>
             <div>
-              <h2 className="text-xl font-bold sm:text-2xl">{t('flashSale')}</h2>
-              <p className="text-xs text-ink-soft dark:text-green-200 sm:text-sm">{t('flashSub')}</p>
+              <h2 className="text-2xl font-bold sm:text-3xl">{t('flashSale')}</h2>
+              <p className="text-sm text-ink-soft dark:text-green-200">{t('flashSub')}</p>
             </div>
           </div>
 
           <div className="flex flex-col items-start gap-2 sm:items-end">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-orange-600 dark:text-orange-400">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-coral-500 dark:text-coral-300">
               {t('endsIn')}
             </span>
             <Countdown hours={8} />
@@ -43,16 +43,16 @@ export default function FlashSale() {
           initial={reduce ? undefined : 'hidden'}
           whileInView={reduce ? undefined : 'show'}
           viewport={{ once: true, amount: 0.05 }}
-          className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-5 sm:px-6 sm:pb-6"
+          className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-5 sm:px-6 sm:pb-6"
         >
           {deals.map((p) => (
-            <div key={p.id} className="w-[168px] shrink-0 snap-start sm:w-[210px]">
+            <div key={p.id} className="w-[180px] shrink-0 snap-start sm:w-[240px]">
               <ProductCard product={p} className="h-full" />
             </div>
           ))}
           <Link
             to="/shop"
-            className="grid w-[130px] shrink-0 snap-start place-items-center rounded-2xl border border-dashed border-orange-300 bg-cream-50/70 text-center text-sm font-semibold text-orange-600 transition hover:bg-orange-50 dark:border-green-700 dark:bg-green-900/40 dark:text-orange-400"
+            className="grid w-[140px] shrink-0 snap-start place-items-center rounded-2xl border border-dashed border-coral-200 bg-cream-50/70 text-center text-base font-semibold text-coral-500 transition hover:bg-coral-50 dark:border-green-700 dark:bg-green-900/40 dark:text-coral-300"
           >
             <span>
               {lang === 'bn' ? 'সব দেখুন' : 'See all'}

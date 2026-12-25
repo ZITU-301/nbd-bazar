@@ -48,7 +48,7 @@ export default function CartDrawer() {
             {/* header */}
             <div className="flex items-center justify-between border-b border-cream-300 px-5 py-4 dark:border-green-800">
               <h2 className="flex items-center gap-2 text-base font-semibold">
-                <Icon name="cart" size={19} className="text-orange-500" />
+                <Icon name="cart" size={19} className="text-green-800" />
                 {t('cartTitle')}
                 {cartCount > 0 && (
                   <span className="chip-accent">{cartCount}</span>
@@ -67,7 +67,7 @@ export default function CartDrawer() {
             {/* body */}
             {cartItems.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-orange-100 text-orange-500 dark:bg-orange-900/40">
+                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-yellow-100 text-green-800 dark:bg-yellow-900/40">
                   <Icon name="cart" size={30} />
                 </span>
                 <h3 className="mt-4 font-semibold">{t('cartEmpty')}</h3>
@@ -141,7 +141,7 @@ export default function CartDrawer() {
                   <Link
                     to="/shop"
                     onClick={close}
-                    className="mt-3 block text-center text-xs font-semibold text-ink-soft transition hover:text-orange-600 dark:text-green-200"
+                    className="mt-3 block text-center text-xs font-semibold text-ink-soft transition hover:text-green-700 dark:text-green-200"
                   >
                     {t('continueShopping')}
                   </Link>

@@ -4,7 +4,7 @@ import Icon from './Icon'
 
 const STYLES = {
   success: { ring: 'border-green-400/60', icon: 'checkCircle', color: 'text-green-500' },
-  error: { ring: 'border-orange-400/60', icon: 'alert', color: 'text-orange-500' },
+  error: { ring: 'border-yellow-400/60', icon: 'alert', color: 'text-green-800' },
   default: { ring: 'border-cream-300 dark:border-green-700', icon: 'info', color: 'text-ink-soft dark:text-green-200' },
 }
 

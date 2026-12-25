@@ -51,7 +51,7 @@ export default function TrackOrder() {
       <Breadcrumbs items={[{ label: t('home'), to: '/' }, { label: t('trackTitle') }]} />
 
       <div className="mx-auto max-w-2xl text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-yellow-100 text-green-700 dark:bg-yellow-900/40 dark:text-yellow-300">
           <Icon name="package" size={26} />
         </span>
         <h1 className="mt-4 text-2xl font-bold sm:text-3xl">{t('trackTitle')}</h1>
@@ -109,7 +109,7 @@ export default function TrackOrder() {
                 <p className="text-xs uppercase tracking-wide text-ink-soft dark:text-green-200">
                   {t('orderNumber')}
                 </p>
-                <p className="font-mono text-lg font-bold text-orange-600 dark:text-orange-400">{order.id}</p>
+                <p className="font-mono text-lg font-bold text-green-700 dark:text-yellow-400">{order.id}</p>
               </div>
               <div className="text-right">
                 <p className="text-xs uppercase tracking-wide text-ink-soft dark:text-green-200">
@@ -150,7 +150,7 @@ export default function TrackOrder() {
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-cream-200 pt-4 text-sm dark:border-green-800">
               <p className="flex items-center gap-2 text-ink-soft dark:text-green-200">
-                <Icon name="clock" size={15} className="text-orange-500" />
+                <Icon name="clock" size={15} className="text-green-800" />
                 {estimated ? `${t('estimatedDelivery')}: ` : `${t('date')}: `}
                 <b>{formatDate(estimated || order.createdAt, lang)}</b>
               </p>

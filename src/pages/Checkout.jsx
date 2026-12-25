@@ -109,15 +109,15 @@ export default function Checkout() {
       <header className="mb-6">
         <h1 className="text-2xl font-bold sm:text-3xl">{t('checkoutTitle')}</h1>
         <p className="mt-1 flex items-center gap-2 text-sm text-ink-soft dark:text-green-200">
-          <Icon name="truck" size={15} className="text-orange-500" />
+          <Icon name="truck" size={15} className="text-green-800" />
           {t('checkoutSub')}
         </p>
       </header>
 
       {/* demo banner — never ask for secrets */}
-      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-orange-300 bg-orange-50 p-4 text-sm dark:border-orange-700 dark:bg-orange-900/25">
-        <Icon name="info" size={18} className="mt-0.5 shrink-0 text-orange-600 dark:text-orange-300" />
-        <p className="text-orange-800 dark:text-orange-100">
+      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-yellow-300 bg-yellow-50 p-4 text-sm dark:border-yellow-700 dark:bg-yellow-900/25">
+        <Icon name="info" size={18} className="mt-0.5 shrink-0 text-green-700 dark:text-yellow-300" />
+        <p className="text-yellow-800 dark:text-yellow-100">
           <b className="mr-1 uppercase tracking-wide">{t('demoOnly')}.</b>
           {t('demoPayText')}
         </p>
@@ -190,7 +190,7 @@ export default function Checkout() {
                     value={form.district}
                     onChange={(e) => set('district', e.target.value)}
                     aria-invalid={Boolean(errors.district)}
-                    className={cn('input cursor-pointer appearance-none pr-9', errors.district && 'border-orange-500 focus:border-orange-500 focus:ring-orange-500/25')}
+                    className={cn('input cursor-pointer appearance-none pr-9', errors.district && 'border-green-700 focus:border-green-700 focus:ring-green-700/25')}
                   >
                     <option value="">{t('selectDistrict')}</option>
                     {DISTRICTS.map((d) => (
@@ -261,7 +261,7 @@ export default function Checkout() {
               {/* demo wallets */}
               {[
                 { id: 'bkash', label: t('bkash'), tone: 'from-pink-600 to-pink-500' },
-                { id: 'nagad', label: t('nagad'), tone: 'from-orange-600 to-orange-500' },
+                { id: 'nagad', label: t('nagad'), tone: 'from-yellow-600 to-yellow-500' },
               ].map((w) => (
                 <button
                   key={w.id}
@@ -271,19 +271,19 @@ export default function Checkout() {
                   className={cn(
                     'flex w-full items-start gap-3 rounded-2xl border-2 p-4 text-left transition',
                     payment === w.id
-                      ? 'border-orange-500 bg-orange-50 dark:bg-orange-900/25'
-                      : 'border-cream-300 hover:border-orange-400 dark:border-green-700',
+                      ? 'border-green-700 bg-yellow-50 dark:bg-yellow-900/25'
+                      : 'border-cream-300 hover:border-yellow-400 dark:border-green-700',
                   )}
                 >
-                  <span className={cn('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2', payment === w.id ? 'border-orange-500' : 'border-ink-mute')}>
-                    {payment === w.id && <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />}
+                  <span className={cn('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2', payment === w.id ? 'border-green-700' : 'border-ink-mute')}>
+                    {payment === w.id && <span className="h-2.5 w-2.5 rounded-full bg-yellow-500" />}
                   </span>
                   <span className="flex-1">
                     <span className="flex flex-wrap items-center gap-2 font-semibold">
                       <span className={cn('rounded-md bg-gradient-to-r px-2 py-0.5 text-xs font-bold text-white', w.tone)}>
                         {w.label}
                       </span>
-                      <span className="chip bg-orange-500 text-white">{t('demoOnly')}</span>
+                      <span className="chip bg-coral-400 text-white">{t('demoOnly')}</span>
                     </span>
                     <span className="mt-1 block text-sm text-ink-soft dark:text-green-200">{t('demoPayText')}</span>
                   </span>
@@ -387,7 +387,7 @@ function Field({ id, label, value, onChange, error, className = '', type = 'text
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={cn('input', error && 'border-orange-500 focus:border-orange-500 focus:ring-orange-500/25')}
+        className={cn('input', error && 'border-green-700 focus:border-green-700 focus:ring-green-700/25')}
         {...rest}
       />
       {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
@@ -397,7 +397,7 @@ function Field({ id, label, value, onChange, error, className = '', type = 'text
 
 function FieldError({ children, id }) {
   return (
-    <p id={id} role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-orange-600 dark:text-orange-400">
+    <p id={id} role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-green-700 dark:text-yellow-400">
       <Icon name="alert" size={13} />
       {children}
     </p>

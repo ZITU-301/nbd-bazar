@@ -76,7 +76,7 @@ export default function ReturnPolicy() {
       <Breadcrumbs items={[{ label: t('home'), to: '/' }, { label: t('returnsTitle') }]} />
 
       <div className="mx-auto max-w-3xl">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300">
+        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-yellow-100 text-green-700 dark:bg-yellow-900/40 dark:text-yellow-300">
           <Icon name="refresh" size={24} />
         </span>
         <h1 className="mt-4 text-2xl font-bold sm:text-3xl">{t('returnsTitle')}</h1>

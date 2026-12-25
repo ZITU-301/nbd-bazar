@@ -65,7 +65,7 @@ export default function Contact() {
         <div className="space-y-3">
           {cards.map((c) => (
             <div key={c.label} className="card flex items-start gap-3.5 p-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-yellow-100 text-green-700 dark:bg-yellow-900/40 dark:text-yellow-300">
                 <Icon name={c.icon} size={20} />
               </span>
               <div className="min-w-0">
@@ -73,7 +73,7 @@ export default function Contact() {
                   {c.label}
                 </p>
                 {c.href ? (
-                  <a href={c.href} className="mt-0.5 block break-words text-sm font-medium hover:text-orange-600">
+                  <a href={c.href} className="mt-0.5 block break-words text-sm font-medium hover:text-green-700">
                     {c.value}
                   </a>
                 ) : (
@@ -89,7 +89,7 @@ export default function Contact() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="c-name" className="label">
-                {t('yourName')} <span className="text-orange-500">*</span>
+                {t('yourName')} <span className="text-green-800">*</span>
               </label>
               <input
                 id="c-name"
@@ -105,7 +105,7 @@ export default function Contact() {
 
             <div>
               <label htmlFor="c-email" className="label">
-                {t('yourEmail')} <span className="text-orange-500">*</span>
+                {t('yourEmail')} <span className="text-green-800">*</span>
               </label>
               <input
                 id="c-email"
@@ -136,7 +136,7 @@ export default function Contact() {
 
           <div className="mt-4">
             <label htmlFor="c-message" className="label">
-              {t('message')} <span className="text-orange-500">*</span>
+              {t('message')} <span className="text-green-800">*</span>
             </label>
             <textarea
               id="c-message"

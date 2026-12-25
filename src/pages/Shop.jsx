@@ -184,8 +184,8 @@ export default function Shop() {
               className={cn(
                 'chip border transition',
                 minRating === r
-                  ? 'border-orange-500 bg-orange-500 text-white'
-                  : 'border-cream-300 bg-cream-50 text-ink-soft hover:border-orange-400 dark:border-green-700 dark:bg-green-900 dark:text-green-200',
+                  ? 'border-green-700 bg-yellow-500 text-white'
+                  : 'border-cream-300 bg-cream-50 text-ink-soft hover:border-yellow-400 dark:border-green-700 dark:bg-green-900 dark:text-green-200',
               )}
             >
               <Icon name="star" size={12} style={{ fill: 'currentColor' }} />
@@ -250,7 +250,7 @@ export default function Shop() {
         <aside className="hidden w-60 shrink-0 lg:block">
           <div className="card sticky top-32 p-5">
             <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide">
-              <Icon name="filter" size={16} className="text-orange-500" />
+              <Icon name="filter" size={16} className="text-green-800" />
               {t('filters')}
             </h2>
             {FilterPanel}
@@ -371,7 +371,7 @@ export default function Shop() {
             >
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="flex items-center gap-2 font-semibold">
-                  <Icon name="filter" size={17} className="text-orange-500" />
+                  <Icon name="filter" size={17} className="text-green-800" />
                   {t('filters')}
                 </h2>
                 <button
@@ -416,7 +416,7 @@ function Chip({ label, onRemove }) {
     <button
       type="button"
       onClick={onRemove}
-      className="chip-green group gap-1.5 pr-2 transition hover:bg-orange-100 hover:text-orange-700 dark:hover:bg-orange-900/40"
+      className="chip-green group gap-1.5 pr-2 transition hover:bg-yellow-100 hover:text-green-800 dark:hover:bg-yellow-900/40"
     >
       {label}
       <Icon name="close" size={12} />

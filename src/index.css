@@ -4,28 +4,33 @@
 
 /* ============================================================
    NBD Bazar — design tokens
-   Palette: deep green (primary), warm orange (accent), off-white (paper)
+   Palette: green #0F5132 (primary), yellow #FFC107 (accent),
+   coral #E5533D (sale), cream #FFF9EC (paper), charcoal #1F2933 (text)
    ============================================================ */
 :root {
-  --paper: 250 246 239; /* cream-100 */
-  --surface: 253 251 247; /* cream-50 */
-  --line: 231 220 199; /* cream-300 */
-  --text: 20 33 28; /* ink */
-  --text-soft: 85 99 92;
-  --brand: 10 59 42; /* green-800 */
-  --brand-ink: 6 41 30;
-  --accent: 249 122 31; /* orange-500 */
+  --paper: 255 249 236; /* cream-100 */
+  --surface: 255 255 255; /* white cards */
+  --line: 237 224 198; /* cream-300 */
+  --text: 31 41 51; /* charcoal */
+  --text-soft: 82 96 109;
+  --heading: 15 81 50; /* green-700 */
+  --brand: 15 81 50;
+  --brand-ink: 12 66 41;
+  --accent: 255 193 7; /* yellow-400 */
+  --sale: 210 64 42; /* coral-500 */
 }
 
 .dark {
-  --paper: 4 31 23; /* green-950 */
-  --surface: 6 41 30; /* green-900 */
-  --line: 14 82 56; /* green-700 */
-  --text: 237 249 243; /* green-50 */
-  --text-soft: 169 230 201; /* green-200 */
-  --brand: 53 181 126; /* green-400 */
-  --brand-ink: 4 31 23;
-  --accent: 249 122 31;
+  --paper: 6 33 24; /* green-950 */
+  --surface: 9 50 32; /* green-900 */
+  --line: 20 96 60; /* green-600 */
+  --text: 234 245 239; /* green-50 */
+  --text-soft: 162 207 182; /* green-200 */
+  --heading: 205 231 216; /* green-100 */
+  --brand: 61 145 101; /* green-400 */
+  --brand-ink: 6 33 24;
+  --accent: 255 193 7;
+  --sale: 229 83 61; /* coral-400 */
 }
 
 @layer base {
@@ -39,26 +44,26 @@
   }
 
   body {
-    @apply font-sans antialiased;
+    @apply font-sans text-base antialiased;
     color: rgb(var(--text));
     background-color: rgb(var(--paper));
     background-image: radial-gradient(
-        circle at 12% -10%,
-        rgba(249, 122, 31, 0.1),
-        transparent 42%
+        circle at 10% -8%,
+        rgba(255, 193, 7, 0.14),
+        transparent 44%
       ),
-      radial-gradient(circle at 92% 0%, rgba(27, 143, 95, 0.12), transparent 46%);
+      radial-gradient(circle at 94% 0%, rgba(15, 81, 50, 0.12), transparent 46%);
     background-attachment: fixed;
     min-height: 100vh;
   }
 
   .dark body {
     background-image: radial-gradient(
-        circle at 12% -10%,
-        rgba(249, 122, 31, 0.12),
-        transparent 42%
+        circle at 10% -8%,
+        rgba(255, 193, 7, 0.1),
+        transparent 44%
       ),
-      radial-gradient(circle at 92% 0%, rgba(53, 181, 126, 0.14), transparent 46%);
+      radial-gradient(circle at 94% 0%, rgba(61, 145, 101, 0.16), transparent 46%);
   }
 
   /* Bangla text gets the Siliguri face for correct conjunct rendering */
@@ -70,12 +75,13 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold tracking-tight;
-    color: rgb(var(--text));
+    @apply font-display font-bold tracking-tight;
+    color: rgb(var(--heading));
   }
 
   ::selection {
-    background: rgba(249, 122, 31, 0.28);
+    background: rgba(255, 193, 7, 0.45);
+    color: #1f2933;
   }
 
   /* Focus ring — accessible but on-brand */
@@ -94,13 +100,13 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(14, 82, 56, 0.35);
+    background: rgba(15, 81, 50, 0.35);
     border-radius: 99px;
     border: 3px solid transparent;
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(14, 82, 56, 0.6);
+    background: rgba(15, 81, 50, 0.6);
     background-clip: content-box;
   }
 }
@@ -108,17 +114,17 @@
 @layer components {
   /* -------- surfaces -------- */
   .surface {
-    @apply bg-cream-50 dark:bg-green-900 border border-cream-300/70 dark:border-green-800;
+    @apply bg-white dark:bg-green-900 border border-cream-300/80 dark:border-green-800;
   }
   .card {
     @apply surface rounded-2xl shadow-soft;
   }
   .glass {
-    background: rgba(253, 251, 247, 0.82);
+    background: rgba(255, 249, 236, 0.86);
     backdrop-filter: blur(14px) saturate(1.2);
   }
   .dark .glass {
-    background: rgba(6, 41, 30, 0.78);
+    background: rgba(9, 50, 32, 0.82);
   }
 
   /* -------- buttons -------- */
@@ -128,11 +134,13 @@
       active:scale-[0.97];
   }
   .btn-primary {
-    @apply btn bg-green-800 text-cream-50 hover:bg-green-700 shadow-soft hover:shadow-lift
+    @apply btn bg-green-700 text-cream-50 hover:bg-green-600 shadow-soft hover:shadow-lift
       dark:bg-green-400 dark:text-green-950 dark:hover:bg-green-300;
   }
+  /* Main buttons are yellow — always with dark text for contrast. */
   .btn-accent {
-    @apply btn bg-orange-500 text-white hover:bg-orange-600 shadow-soft hover:shadow-lift;
+    @apply btn bg-yellow-400 text-ink hover:bg-yellow-300 border border-green-700/40
+      shadow-soft hover:shadow-lift;
   }
   .btn-ghost {
     @apply btn bg-transparent border border-cream-300 dark:border-green-700
@@ -145,7 +153,7 @@
 
   /* -------- inputs -------- */
   .input {
-    @apply w-full rounded-xl border border-cream-300 dark:border-green-700 bg-cream-50 dark:bg-green-900
+    @apply w-full rounded-xl border border-cream-300 dark:border-green-700 bg-white dark:bg-green-900
       px-4 py-2.5 text-sm text-ink dark:text-green-50 placeholder:text-ink-mute
       transition focus:border-green-500 focus:ring-2 focus:ring-green-500/25 outline-none;
   }
@@ -158,21 +166,24 @@
     @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
   }
   .chip-accent {
-    @apply chip bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-200;
+    @apply chip bg-yellow-100 text-yellow-900 dark:bg-yellow-400 dark:text-yellow-950;
   }
   .chip-green {
-    @apply chip bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100;
+    @apply chip bg-green-100 text-green-900 dark:bg-green-800 dark:text-green-100;
+  }
+  .chip-coral {
+    @apply chip bg-coral-100 text-coral-800 dark:bg-coral-900/60 dark:text-coral-100;
   }
 
   /* -------- section helpers -------- */
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1560px] px-4 sm:px-5 lg:px-6;
   }
   .section {
-    @apply py-12 sm:py-16;
+    @apply py-12 sm:py-16 lg:py-[4.5rem];
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400;
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-green-700 dark:text-yellow-300;
   }
   .link-underline {
     @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0
@@ -204,11 +215,11 @@
 
   /* Decorative dotted "market" texture */
   .texture-dots {
-    background-image: radial-gradient(rgba(6, 41, 30, 0.09) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(15, 81, 50, 0.09) 1px, transparent 1px);
     background-size: 16px 16px;
   }
   .dark .texture-dots {
-    background-image: radial-gradient(rgba(169, 230, 201, 0.1) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(205, 231, 216, 0.1) 1px, transparent 1px);
   }
 }
 

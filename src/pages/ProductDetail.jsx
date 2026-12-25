@@ -211,7 +211,7 @@ export default function ProductDetail() {
               />
 
               {off > 0 && (
-                <span className="chip absolute left-4 top-4 bg-orange-500 text-white shadow-soft">-{off}% {t('off')}</span>
+                <span className="chip absolute left-4 top-4 bg-yellow-500 text-white shadow-soft">-{off}% {t('off')}</span>
               )}
               <span className="absolute bottom-4 left-4 chip bg-green-950/70 text-cream-50 backdrop-blur">
                 <Icon name="zoomIn" size={13} />
@@ -231,7 +231,7 @@ export default function ProductDetail() {
                   className={cn(
                     'overflow-hidden rounded-2xl border-2 transition',
                     activeShot === i
-                      ? 'border-orange-500'
+                      ? 'border-green-700'
                       : 'border-cream-300 opacity-70 hover:opacity-100 dark:border-green-700',
                   )}
                 >
@@ -245,7 +245,7 @@ export default function ProductDetail() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               {category && (
-                <Link to={`/shop?category=${category.id}`} className="chip-green transition hover:bg-orange-100">
+                <Link to={`/shop?category=${category.id}`} className="chip-green transition hover:bg-yellow-100">
                   {lang === 'bn' ? category.nameBn : category.name}
                 </Link>
               )}
@@ -253,7 +253,7 @@ export default function ProductDetail() {
               <button
                 type="button"
                 onClick={handleShare}
-                className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-ink-soft transition hover:text-orange-600 dark:text-green-200"
+                className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-ink-soft transition hover:text-green-700 dark:text-green-200"
               >
                 <Icon name="share" size={15} />
                 {t('share')}
@@ -265,7 +265,7 @@ export default function ProductDetail() {
             <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
               <Rating value={product.rating} size={16} count={product.reviewCount} />
               <span className="flex items-center gap-1.5 text-xs text-ink-soft dark:text-green-200">
-                <Icon name="pin" size={13} className="text-orange-500" />
+                <Icon name="pin" size={13} className="text-green-800" />
                 {L(product, 'origin')}
               </span>
               <span
@@ -274,7 +274,7 @@ export default function ProductDetail() {
                   soldOut
                     ? 'bg-ink text-cream-50'
                     : lowStock
-                      ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-200'
+                      ? 'bg-yellow-100 text-green-800 dark:bg-yellow-900/40 dark:text-yellow-200'
                       : 'bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100',
                 )}
               >
@@ -320,7 +320,7 @@ export default function ProductDetail() {
                       className={cn(
                         'grid h-9 w-9 place-items-center rounded-full border-2 transition',
                         color === c.name
-                          ? 'border-orange-500 ring-2 ring-orange-500/30'
+                          ? 'border-green-700 ring-2 ring-green-700/30'
                           : 'border-cream-300 hover:border-green-500 dark:border-green-600',
                       )}
                     >
@@ -384,7 +384,7 @@ export default function ProductDetail() {
               <button
                 type="button"
                 onClick={() => toggleWishlist(product.id)}
-                className={cn('btn-ghost', wished && 'text-orange-600 dark:text-orange-400')}
+                className={cn('btn-ghost', wished && 'text-green-700 dark:text-yellow-400')}
               >
                 <Icon name="heart" size={16} style={wished ? { fill: 'currentColor' } : undefined} />
                 {wished ? t('inWishlist') : t('addToWishlist')}
@@ -402,15 +402,15 @@ export default function ProductDetail() {
             {/* shipping notes */}
             <ul className="mt-6 space-y-2.5 rounded-2xl border border-dashed border-cream-300 p-4 text-sm dark:border-green-700">
               <li className="flex items-center gap-2.5">
-                <Icon name="truck" size={17} className="text-orange-500" />
+                <Icon name="truck" size={17} className="text-green-800" />
                 {t('why4Title')} — {t('deliveryNote')}
               </li>
               <li className="flex items-center gap-2.5">
-                <Icon name="shield" size={17} className="text-orange-500" />
+                <Icon name="shield" size={17} className="text-green-800" />
                 {t('why1Title')}
               </li>
               <li className="flex items-center gap-2.5">
-                <Icon name="refresh" size={17} className="text-orange-500" />
+                <Icon name="refresh" size={17} className="text-green-800" />
                 {t('why2Title')}
               </li>
             </ul>
@@ -434,12 +434,12 @@ export default function ProductDetail() {
               onClick={() => setTab(tb.id)}
               className={cn(
                 'relative whitespace-nowrap px-4 py-3 text-sm font-semibold transition',
-                tab === tb.id ? 'text-orange-600 dark:text-orange-400' : 'text-ink-soft hover:text-ink dark:text-green-200',
+                tab === tb.id ? 'text-green-700 dark:text-yellow-400' : 'text-ink-soft hover:text-ink dark:text-green-200',
               )}
             >
               {tb.label}
               {tab === tb.id && (
-                <motion.span layoutId="tab-underline" className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-orange-500" />
+                <motion.span layoutId="tab-underline" className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-yellow-500" />
               )}
             </button>
           ))}
@@ -497,7 +497,7 @@ export default function ProductDetail() {
                         <div key={b.star} className="flex items-center gap-2 text-xs">
                           <span className="w-6 text-ink-soft dark:text-green-200">{b.star}★</span>
                           <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream-200 dark:bg-green-800">
-                            <span className="block h-full rounded-full bg-orange-500" style={{ width: `${pct}%` }} />
+                            <span className="block h-full rounded-full bg-yellow-500" style={{ width: `${pct}%` }} />
                           </span>
                           <span className="w-6 text-right text-ink-mute">{b.count}</span>
                         </div>
@@ -594,7 +594,7 @@ export default function ProductDetail() {
               key={i}
               type="button"
               onClick={() => setActiveShot(i)}
-              className={cn('overflow-hidden rounded-xl border-2', activeShot === i ? 'border-orange-500' : 'border-transparent')}
+              className={cn('overflow-hidden rounded-xl border-2', activeShot === i ? 'border-green-700' : 'border-transparent')}
             >
               <img src={src} alt="" className="w-full" />
             </button>

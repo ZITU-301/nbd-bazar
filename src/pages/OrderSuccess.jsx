@@ -105,7 +105,7 @@ export default function OrderSuccess() {
           <span className="text-xs font-semibold uppercase tracking-wide text-ink-soft dark:text-green-200">
             {t('orderNumber')}
           </span>
-          <span className="font-mono text-base font-bold text-orange-600 dark:text-orange-400">{order.id}</span>
+          <span className="font-mono text-base font-bold text-green-700 dark:text-yellow-400">{order.id}</span>
         </motion.div>
 
         {/* tracker */}
@@ -136,7 +136,7 @@ export default function OrderSuccess() {
             })}
           </ol>
           <p className="mt-4 flex items-center justify-center gap-2 text-sm text-ink-soft dark:text-green-200">
-            <Icon name="clock" size={15} className="text-orange-500" />
+            <Icon name="clock" size={15} className="text-green-800" />
             {t('estimatedDelivery')}: <b>{formatDate(estimated, lang)}</b>
           </p>
         </div>
@@ -213,7 +213,7 @@ export default function OrderSuccess() {
                   ? t('bkash')
                   : t('nagad')}
               {order.payment.demo && (
-                <span className="ml-2 chip bg-orange-500 text-white align-middle">{t('demoOnly')}</span>
+                <span className="ml-2 chip bg-coral-400 text-white align-middle">{t('demoOnly')}</span>
               )}
             </p>
             <p className="mt-1 text-xs text-ink-mute">

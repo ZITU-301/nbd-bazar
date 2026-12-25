@@ -89,7 +89,7 @@ export default function Compare() {
                     </Link>
                     <Link
                       to={`/product/${p.slug}`}
-                      className="mt-3 line-clamp-2 block text-sm font-semibold hover:text-orange-600"
+                      className="mt-3 line-clamp-2 block text-sm font-semibold hover:text-green-700"
                     >
                       {L(p, 'name')}
                     </Link>

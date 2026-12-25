@@ -18,7 +18,7 @@ export default function Breadcrumbs({ items = [] }) {
                   {item.label}
                 </span>
               ) : (
-                <Link to={item.to} className="link-underline transition hover:text-orange-600">
+                <Link to={item.to} className="link-underline transition hover:text-green-700">
                   {item.label}
                 </Link>
               )}

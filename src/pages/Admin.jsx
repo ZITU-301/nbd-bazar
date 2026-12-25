@@ -160,7 +160,7 @@ export default function Admin() {
       </div>
 
       {/* demo notice */}
-      <div className="mt-5 flex items-start gap-3 rounded-2xl border border-orange-300 bg-orange-50 px-4 py-3 text-sm text-orange-800 dark:border-orange-700 dark:bg-orange-950/50 dark:text-orange-200">
+      <div className="mt-5 flex items-start gap-3 rounded-2xl border border-yellow-300 bg-yellow-50 px-4 py-3 text-sm text-yellow-800 dark:border-yellow-700 dark:bg-yellow-950/50 dark:text-yellow-200">
         <Icon name="alert" size={18} className="mt-0.5 shrink-0" />
         <p>
           <b>{t('demoOnly')}</b> — {t('adminNotice')}
@@ -252,7 +252,7 @@ export default function Admin() {
                       </div>
                       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-cream-200 dark:bg-green-800">
                         <div
-                          className="h-full rounded-full bg-orange-500 transition-all"
+                          className="h-full rounded-full bg-yellow-500 transition-all"
                           style={{ width: `${Math.round((r.value / byCategory.max) * 100)}%` }}
                         />
                       </div>
@@ -314,7 +314,7 @@ export default function Admin() {
                             p.stock <= 0
                               ? 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300'
                               : p.stock <= COMMERCE.lowStockThreshold
-                                ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300'
+                                ? 'bg-yellow-100 text-green-800 dark:bg-yellow-900/50 dark:text-yellow-300'
                                 : 'bg-green-100 text-green-700 dark:bg-green-800 dark:text-green-200'
                           }`}
                         >
@@ -361,7 +361,7 @@ export default function Admin() {
                 <div key={o.id} className="card p-4 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="font-mono text-sm font-bold text-orange-600 dark:text-orange-400">{o.id}</p>
+                      <p className="font-mono text-sm font-bold text-green-700 dark:text-yellow-400">{o.id}</p>
                       <p className="mt-0.5 text-xs text-ink-mute">
                         {formatDate(o.createdAt, lang)} · {o.customer?.phone}
                       </p>
@@ -425,7 +425,7 @@ export default function Admin() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="label" htmlFor="p-name">
-                  {t('productName')} (EN) <span className="text-orange-500">*</span>
+                  {t('productName')} (EN) <span className="text-green-800">*</span>
                 </label>
                 <input id="p-name" value={form.name} onChange={setField('name')} className="input" />
               </div>
@@ -526,7 +526,7 @@ export default function Admin() {
 function StatCard({ icon, label, value, tone = 'green' }) {
   const tones = {
     green: 'bg-green-100 text-green-700 dark:bg-green-800 dark:text-green-200',
-    orange: 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300',
+    orange: 'bg-yellow-100 text-green-700 dark:bg-yellow-900/40 dark:text-yellow-300',
   }
   return (
     <div className="card flex items-center gap-4 p-4">

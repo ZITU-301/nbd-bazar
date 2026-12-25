@@ -25,7 +25,7 @@ export default function Rating({ value = 0, size = 15, count, className = '', in
               name="star"
               size={size + 8}
               strokeWidth={1.4}
-              className={s <= value ? 'text-orange-500' : 'text-ink-mute/50'}
+              className={s <= value ? 'text-green-800' : 'text-ink-mute/50'}
               style={s <= value ? { fill: 'currentColor' } : undefined}
             />
           </button>
@@ -47,7 +47,7 @@ export default function Rating({ value = 0, size = 15, count, className = '', in
                   name="star"
                   size={size}
                   strokeWidth={1.6}
-                  className="text-orange-500"
+                  className="text-green-800"
                   style={{ fill: 'currentColor' }}
                 />
               </span>

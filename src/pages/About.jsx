@@ -66,7 +66,7 @@ export default function About() {
           <Breadcrumbs
             items={[{ label: t('home'), to: '/' }, { label: t('aboutTitle') }]}
           />
-          <p className="eyebrow !text-orange-400">{SITE.name}</p>
+          <p className="eyebrow !text-yellow-400">{SITE.name}</p>
           <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{t('aboutTitle')}</h1>
           <p className="mt-4 text-base leading-relaxed text-cream-100/85 sm:text-lg">{c.lead}</p>
         </div>
@@ -101,7 +101,7 @@ export default function About() {
                   i % 2 ? 'translate-y-4' : ''
                 }`}
               >
-                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300">
+                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-yellow-100 text-green-700 dark:bg-yellow-900/40 dark:text-yellow-300">
                   <Icon name={['leaf', 'sparkles', 'box', 'star'][i]} size={30} />
                 </span>
               </div>
@@ -131,7 +131,7 @@ export default function About() {
           <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {c.stats.map((s) => (
               <div key={s.label} className="text-center">
-                <p className="font-display text-3xl font-extrabold text-orange-400 sm:text-4xl">{s.value}</p>
+                <p className="font-display text-3xl font-extrabold text-yellow-400 sm:text-4xl">{s.value}</p>
                 <p className="mt-1.5 text-xs uppercase tracking-wide text-cream-100/70 sm:text-sm">
                   {s.label}
                 </p>
