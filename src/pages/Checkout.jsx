@@ -71,8 +71,8 @@ export default function Checkout() {
 
     setSubmitting(true)
     // Demo "processing" pause so the success animation has something to follow.
-    setTimeout(() => {
-      const order = placeOrder({
+    setTimeout(async () => {
+      const order = await placeOrder({
         customer: {
           name: form.name.trim(),
           phone: form.phone.trim(),
@@ -87,6 +87,7 @@ export default function Checkout() {
         totals: { subtotal, discount, coupon, delivery, total },
         zone,
       })
+      if (!order) return setSubmitting(false)
       setSubmitting(false)
       navigate(`/order-success/${order.id}`)
     }, 700)

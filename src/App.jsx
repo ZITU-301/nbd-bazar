@@ -18,6 +18,7 @@ const Contact = lazy(() => import('./pages/Contact'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const ReturnPolicy = lazy(() => import('./pages/ReturnPolicy'))
+import AdminGate from './components/AdminGate'
 const Admin = lazy(() => import('./pages/Admin'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -50,7 +51,7 @@ export default function App() {
             <Route path="/faq" element={<FAQ />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/returns" element={<ReturnPolicy />} />
-            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin" element={<AdminGate><Admin /></AdminGate>} />
             <Route path="/404" element={<NotFound />} />
             <Route path="*" element={<Navigate to="/404" replace />} />
           </Route>

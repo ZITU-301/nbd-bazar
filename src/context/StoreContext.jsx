@@ -10,6 +10,7 @@ import seedData from '../data/products.json'
 import { COMMERCE } from '../data/site'
 import { districtZone } from '../data/districts'
 import { KEYS, readStore, writeStore } from '../utils/storage'
+import { cloud } from '../utils/cloud'
 import { makeOrderId } from '../utils/format'
 import { productImage } from '../utils/productArt'
 import { triggerFlyToCart } from '../utils/flyToCart'
@@ -73,6 +74,31 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     writeStore(KEYS.recent, recent)
   }, [recent])
+
+  /* -------------------------------- cloud --------------------------------- */
+  const report = useCallback(({ error } = {}) => {
+    if (error) toast(error.message, { type: 'error' })
+  }, [toast])
+
+  useEffect(() => {
+    if (!cloud) return
+    const load = async () => {
+      const { data: products, error } = await cloud.from('products').select('data')
+      if (error) return report({ error })
+      if (products.length) setCatalog(products.map((r) => r.data))
+      // Row Level Security returns rows here only to the admin.
+      const { data: all } = await cloud.from('orders').select('data').order('created_at', { ascending: false })
+      if (all?.length) return setOrders(all.map((r) => r.data))
+      const mine = await Promise.all(
+        readStore(KEYS.orders, []).map(async (o) => {
+          const { data } = await cloud.rpc('track_order', { order_id: o.id })
+          return data ? { ...o, ...data } : o
+        }),
+      )
+      setOrders(mine)
+    }
+    load()
+  }, [report])
 
   /* ------------------------------- lookups -------------------------------- */
   const byId = useCallback((id) => catalog.find((p) => p.id === id), [catalog])
@@ -208,7 +234,7 @@ export function StoreProvider({ children }) {
 
   /* ------------------------------- orders --------------------------------- */
   const placeOrder = useCallback(
-    ({ customer, payment, items, totals, zone }) => {
+    async ({ customer, payment, items, totals, zone }) => {
       const id = makeOrderId()
       const now = new Date().toISOString()
       const order = {
@@ -232,15 +258,27 @@ export function StoreProvider({ children }) {
         })),
         totals,
       }
+      if (cloud) {
+        const { error } = await cloud.rpc('place_order', { o: order })
+        if (error) {
+          report({ error })
+          return null
+        }
+      }
       setOrders((list) => [order, ...list])
       setCart([])
       setCoupon(null)
       return order
     },
-    [],
+    [report],
   )
 
   const updateOrderStatus = useCallback((orderId, status) => {
+    const current = orders.find((o) => o.id === orderId)
+    if (cloud && current) {
+      const timeline = [...current.timeline, { status, at: new Date().toISOString() }]
+      cloud.from('orders').update({ data: { ...current, status, timeline } }).eq('id', orderId).then(report)
+    }
     setOrders((list) =>
       list.map((o) =>
         o.id === orderId
@@ -248,7 +286,7 @@ export function StoreProvider({ children }) {
           : o,
       ),
     )
-  }, [])
+  }, [orders, report])
 
   const findOrder = useCallback(
     (orderId) => orders.find((o) => o.id.toLowerCase() === String(orderId || '').toLowerCase()),
@@ -257,17 +295,23 @@ export function StoreProvider({ children }) {
 
   /* ------------------------------- admin ---------------------------------- */
   const upsertProduct = useCallback((product) => {
+    if (cloud) {
+      const full = { ...catalog.find((p) => p.id === product.id), ...product }
+      cloud.from('products').upsert({ id: product.id, data: full }).then(report)
+    }
     setCatalog((list) => {
       const exists = list.some((p) => p.id === product.id)
       return exists ? list.map((p) => (p.id === product.id ? { ...p, ...product } : p)) : [product, ...list]
     })
-  }, [])
+  }, [catalog, report])
 
   const deleteProduct = useCallback((id) => {
+    if (cloud) cloud.from('products').delete().eq('id', id).then(report)
     setCatalog((list) => list.filter((p) => p.id !== id))
-  }, [])
+  }, [report])
 
   const resetDemo = useCallback(() => {
+    if (cloud) return window.location.reload()
     setCatalog(seedData.products)
     toast(t('resetDone'), { type: 'default' })
   }, [t, toast])
